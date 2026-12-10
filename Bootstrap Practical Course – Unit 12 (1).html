@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bootstrap Practical Course – Unit 12</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--tx:#1f2937;--mu:#6b7280;--pr:#4f46e5;--bd:#e5e7eb;--code:#111827;--codetx:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mu:#94a3b8;--bd:#334155;--pr:#818cf8}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mu:#94a3b8;--bd:#334155;--pr:#818cf8}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+header{padding:14px 20px;background:var(--pr);color:#fff}header h1{margin:0;font-size:1.2rem}
+.bar{height:6px;background:rgba(255,255,255,.3);margin-top:8px;border-radius:4px}.bar i{display:block;height:100%;background:#fff;border-radius:4px;width:0}
+.wrap{display:flex;gap:16px;padding:16px;max-width:1300px;margin:auto}
+aside{width:250px;flex:none}aside h4{margin:12px 0 4px;font-size:.85rem;color:var(--mu)}
+aside button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:.9rem}
+aside button.on{background:var(--pr);color:#fff}aside button.done::after{content:" ✓";color:#16a34a}
+main{flex:1;min-width:0}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:1rem;color:var(--pr)}.card p{margin:0}
+dl{margin:0}dt{font-family:monospace;font-weight:700;margin-top:8px}dd{margin:0;color:var(--mu)}
+.edw{position:relative;height:430px;background:#1e1e1e;border-radius:8px;overflow:hidden;border:1px solid #333}
+#hl{position:absolute;inset:0;padding:10px 0;overflow:hidden;font:13px/21px Consolas,Menlo,monospace;color:#d4d4d4;pointer-events:none}
+#hi{display:inline-block;min-width:100%}
+.ln{position:relative;padding-left:52px;white-space:pre;height:21px;line-height:21px;tab-size:2}
+.ln b{position:absolute;left:0;width:38px;text-align:right;color:#858585;font-weight:400}
+.ln.od{opacity:.5}.ln.nw{background:rgba(46,160,67,.25);box-shadow:inset 4px 0 #2ea043}.ln.nw b{color:#7ee787}
+#ed{position:absolute;inset:0;width:100%;height:100%;padding:10px 10px 10px 52px;margin:0;background:transparent;color:transparent;caret-color:#fff;border:0;outline:0;resize:none;font:13px/21px Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:2}
+#ed::selection{background:rgba(38,79,120,.85);color:transparent}
+#lg{font-size:.9rem;direction:rtl;margin-bottom:8px}#lg .g{color:#2ea043;font-weight:700}#lg .o{opacity:.6;font-weight:700}
+iframe{width:100%;height:340px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+.btn{border:0;background:var(--pr);color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit}.btn.s{background:var(--bd);color:var(--tx)}
+.nav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.tag{font-size:.75rem;background:var(--bd);padding:2px 8px;border-radius:10px;color:var(--mu)}
+.ar{direction:rtl;text-align:right;border-right:5px solid var(--pr)}.ar h3{font-size:1.1rem}.ar .o{background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0}.ar li{margin:10px 0}.ar code{direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--code);color:var(--codetx);padding:1px 8px;border-radius:5px;font-size:.82rem}.ar .why{color:var(--mu);display:block}
+@media(max-width:800px){.wrap{flex-direction:column}aside{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>Unit 12 · Bootstrap Practical Course</h1><div id="pt" style="font-size:.85rem"></div><div class="bar"><i id="pb"></i></div></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+// ---- mini Bootstrap-compatible CSS used ONLY for previews (hosted pages cannot load the CDN stylesheet) ----
+var C='*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;line-height:1.5}h1,h2,h3,h4,h5,h6{margin:0 0 .5rem}p{margin:0 0 1rem}a{text-decoration:none}img{vertical-align:middle}'
++'.container{max-width:1140px;margin:0 auto;padding:0 12px}.row{display:flex;flex-wrap:wrap;margin:0 -12px}.row>*{padding:0 12px;width:100%;max-width:100%}'
++'.text-center{text-align:center}.text-uppercase{text-transform:uppercase}.text-lowercase{text-transform:lowercase}.text-capitalize{text-transform:capitalize}'
++'.text-primary{color:#0d6efd}.text-success{color:#198754}.text-danger{color:#dc3545}.text-dark{color:#212529}.text-white{color:#fff}.text-info{color:#0dcaf0}'
++'.bg-light{background:#f8f9fa}.d-flex{display:flex}.align-items-center{align-items:center}.align-self-center{align-self:center}.justify-content-center{justify-content:center}.ms-auto{margin-left:auto}'
++'.img-fluid{max-width:100%;height:auto}.w-100{width:100%}.fw-normal{font-weight:400}.fw-light{font-weight:300}.display-5{font-size:3rem;line-height:1.2}.border-0{border:0!important}.list-unstyled{list-style:none;padding:0}'
++'.card{background:#fff;border:1px solid #dee2e6;border-radius:.375rem}.card-body{padding:1rem}.badge{display:inline-block;background:#6c757d;color:#fff;font-size:.75em;font-weight:700;border-radius:.375rem;padding:.35em .65em}'
++'.btn{display:inline-block;padding:.375rem .75rem;border:1px solid transparent;border-radius:.375rem;cursor:pointer;font-size:1rem}.btn-primary{background:#0d6efd;color:#fff}'
++'.form-control{display:block;width:100%;padding:.375rem .75rem;border:1px solid #ced4da;border-radius:.375rem;font-size:1rem}';
+[3,4,5,6,7,8,12].forEach(function(n){[['md',768],['lg',992]].forEach(function(b){C+='@media(min-width:'+b[1]+'px){.col-'+b[0]+'-'+n+'{width:'+(n/12*100)+'%!important;flex:none}}'})});
+['m','p'].forEach(function(p){['t','b','y','x',''].forEach(function(s){for(var n=0;n<6;n++){var v=(n*.25+(n>2?(n-2)*.25:0))+'rem',a=s=='t'?['top']:s=='b'?['bottom']:s=='y'?['top','bottom']:s=='x'?['left','right']:[''];
+C+='.'+p+s+'-'+n+'{'+a.map(function(x){return (p=='m'?'margin':'padding')+(x?'-'+x:'')+':'+v+(p=='m'?'':'')+' !important'}).join(';')+'}'}})});
+var PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260"><rect width="400" height="260" fill="#c7d2fe"/><text x="200" y="135" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#4338ca">placeholder image</text></svg>');
+
+// ---- course content ----
+var S=[
+{t:'Task 1 · Setup & text classes',n:'Create the page and add Bootstrap (CDN)',
+w:'Build the basic HTML page and connect Bootstrap using the CDN (the quick method from the PDF).',
+y:'Bootstrap is a ready-made library. The page must link to it before any Bootstrap class can work.',
+k:[['<meta name="viewport">','Makes the page scale correctly on phones.'],['<link ... bootstrap.min.css>','Loads Bootstrap CSS. Always goes in <head>.'],['<script ... bootstrap.bundle.min.js>','Loads Bootstrap JavaScript (with Popper). Goes before </body>.']],
+c:'<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Bootstrap demo</title>\n  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">\n</head>\n<body>\n  <h1>Hello, world</h1>\n  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>\n</body>\n</html>',
+ch:'A blank page with a heading. Bootstrap is now connected.'},
+{t:'Task 1 · Setup & text classes',n:'Text colour classes inside a container',
+w:'Add a container with three paragraphs coloured with Bootstrap classes.',y:'Colour classes are the fastest way to see that Bootstrap really works.',
+k:[['container','Centres your content and adds side space.'],['mt-3','margin-top. 3 is a size step (1rem).'],['text-primary / text-success / text-danger','Blue, green and red text.']],
+c:'<div class="container mt-3">\n  <p class="text-primary">This is primary text.</p>\n  <p class="text-success">This is success text.</p>\n  <p class="text-danger">This is danger text.</p>\n</div>',
+ch:'Text is now inside a centred container and coloured.'},
+{t:'Task 1 · Setup & text classes',n:'Case formatting classes',
+w:'Change letter case without touching the text.',y:'Bootstrap changes how text is shown, so the HTML text stays unchanged.',
+k:[['text-uppercase','Shows ALL CAPITALS.'],['text-lowercase','Shows all small letters.'],['text-capitalize','Shows Each Word Capitalised.']],
+c:'<div class="container mt-3">\n  <p class="text-primary">This is primary text.</p>\n  <p class="text-success">This is success text.</p>\n  <p class="text-danger">This is danger text.</p>\n  <p class="text-uppercase">this text is uppercase.</p>\n  <p class="text-lowercase">THIS TEXT IS LOWERCASE.</p>\n  <p class="text-capitalize">this text is capitalized.</p>\n</div>',
+ch:'Three new lines. Compare the typed text with what you see.'},
+{t:'Task 2 · Our Team section',n:'Section and heading',
+w:'Create the grey section and a centred heading.',y:'Every design starts with the outer wrapper and the title.',
+k:[['py-5','Padding top and bottom (y axis), size 5.'],['bg-light','Light grey background.'],['row justify-content-center','A row whose columns are centred.'],['col-md-7','Takes 7 of 12 columns on medium screens and up.'],['mb-3 / mb-4','margin-bottom.']],
+c:'<div class="py-5 team3 bg-light">\n  <div class="container">\n    <div class="row justify-content-center mb-4">\n      <div class="col-md-7 text-center">\n        <h3 class="mb-3">Experienced &amp; Professional Team</h3>\n        <h6 class="subtitle fw-normal">You can rely on our amazing features list and also our customer services.</h6>\n      </div>\n    </div>\n  </div>\n</div>',
+ch:'The grey section with its title appears.'},
+{t:'Task 2 · Our Team section',n:'Three columns with images and text',
+w:'Add a second row with three team members.',y:'The grid divides the row into 12 parts; col-lg-4 is 4 of 12, so three fit side by side.',
+k:[['row','Holds columns in one line.'],['col-lg-4','4/12 width on large screens; stacked on small screens.'],['img-fluid','Image shrinks to fit its column.'],['pt-2 / mt-4','Padding-top / margin-top.']],
+c:'<div class="py-5 team3 bg-light">\n  <div class="container">\n    <div class="row justify-content-center mb-4">\n      <div class="col-md-7 text-center">\n        <h3 class="mb-3">Experienced &amp; Professional Team</h3>\n        <h6 class="subtitle fw-normal">You can rely on our amazing features list.</h6>\n      </div>\n    </div>\n    <div class="row">\n      <div class="col-lg-4 mb-4">\n        <img src="images/t1.jpg" alt="Team member 1" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n      <div class="col-lg-4 mb-4">\n        <img src="images/t2.jpg" alt="Team member 2" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n      <div class="col-lg-4 mb-4">\n        <img src="images/t3.jpg" alt="Team member 3" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>',
+ch:'Three members appear side by side. (Grey boxes are placeholders for images/t1-t3.jpg, which are not in the PDF text.)'},
+{t:'Task 2 · Our Team section',n:'Custom CSS (style.css)',
+w:'Add your own CSS for colours, font and sizes.',y:'Bootstrap classes cover layout; custom CSS gives the exact look of the reference design.',
+k:[['.team3 h5','Custom CSS: only affects h5 inside .team3.'],['color: #3e4555','Dark grey heading colour.'],['.subtitle','Small grey text (13px).'],['Bootstrap vs custom','Bootstrap = ready classes; custom CSS = your own rules.']],
+c:'<style>\n  .team3{font-family:"Montserrat",sans-serif;color:#8d97ad;font-weight:300}\n  .team3 h3,.team3 h5,.team3 h6{color:#3e4555}\n  .team3 h5{line-height:22px;font-size:18px}\n  .team3 .subtitle{color:#8d97ad;line-height:24px;font-size:13px;margin:0 0 20px}\n  .team3.bg-light{background-color:#f4f8fa!important}\n</style>\n<div class="py-5 team3 bg-light">\n  <div class="container">\n    <div class="row justify-content-center mb-4">\n      <div class="col-md-7 text-center">\n        <h3 class="mb-3">Experienced &amp; Professional Team</h3>\n        <h6 class="subtitle">You can rely on our amazing features list.</h6>\n      </div>\n    </div>\n    <div class="row">\n      <div class="col-lg-4 mb-4">\n        <img src="images/t1.jpg" alt="Team member" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n      <div class="col-lg-4 mb-4">\n        <img src="images/t2.jpg" alt="Team member" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n      <div class="col-lg-4 mb-4">\n        <img src="images/t3.jpg" alt="Team member" class="img-fluid">\n        <div class="pt-2">\n          <h5 class="mt-4 mb-0">Michael Doe</h5>\n          <h6 class="subtitle">Property Specialist</h6>\n          <p>You can rely on our amazing features list.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>',
+ch:'Colours and text sizes now match the reference. Challenge: change the heading colour in the CSS.'},
+{t:'Task 3 · Registration form',n:'Heading and full-width inputs',
+w:'Start the form with a title and two full-width fields.',y:'Forms need clear labels (placeholders here) and consistent width.',
+k:[['form-control','Styles an input: full width, border, padding.'],['col-lg-12','Full row width.'],['placeholder','Hint text inside an input. (The PDF has a typo "psaceholder"; the correct word is placeholder.)']],
+c:'<section class="py-5">\n  <div class="container">\n    <div class="col-lg-6">\n      <h2 class="mb-3 fw-light">Get Register For Free</h2>\n      <h6 class="fw-normal">Lorem ipsum dolor sit amet, adipiscing.</h6>\n      <form class="mt-3">\n        <div class="mb-3"><input class="form-control" type="text" placeholder="full name"></div>\n        <div class="mb-3"><input class="form-control" type="email" placeholder="email address"></div>\n      </form>\n    </div>\n  </div>\n</section>',
+ch:'Title plus two inputs inside a half-width column.'},
+{t:'Task 3 · Registration form',n:'Password row, button and social buttons',
+w:'Add two half-width password fields, a gradient button, and social buttons.',y:'Two col-lg-6 columns sit side by side. Custom CSS gives the pink gradient.',
+k:[['col-lg-6','Half row: two password fields side by side.'],['btn','Base button class.'],['w-100','Full width (Bootstrap 5 replaces the old btn-block).'],['text-white','White text.'],['text-center','Centres text.']],
+c:'<style>\n  .grad{background:linear-gradient(to right,#ff4d7e,#ff6a5b);padding:15px 45px}\n  .fb{background:#3b5a9a}.tw{background:#56adf2}\n  .text-danger{color:#ff4d7e!important}\n</style>\n<section class="py-5">\n  <div class="container">\n    <div class="col-lg-6">\n      <h2 class="mb-3 fw-light">Get Register For Free</h2>\n      <form class="mt-3">\n        <div class="mb-3"><input class="form-control" type="text" placeholder="full name"></div>\n        <div class="mb-3"><input class="form-control" type="email" placeholder="email address"></div>\n        <div class="row">\n          <div class="col-lg-6 mb-3"><input class="form-control" type="password" placeholder="password"></div>\n          <div class="col-lg-6 mb-3"><input class="form-control" type="password" placeholder="confirm password"></div>\n        </div>\n        <button type="submit" class="btn grad text-white border-0">Create Account</button>\n      </form>\n      <div class="text-center mt-4">\n        <h6 class="fw-normal">Signup with Social Accounts</h6>\n        <div class="row">\n          <div class="col-md-6"><a href="#" class="btn fb w-100 text-white mt-3">Facebook</a></div>\n          <div class="col-md-6"><a href="#" class="btn tw w-100 text-white mt-3">Twitter</a></div>\n        </div>\n        <div class="mt-4">Already have an account? <a href="#" class="text-danger">Sign In</a></div>\n      </div>\n    </div>\n  </div>\n</section>',
+ch:'The form is complete. Challenge: change the gradient colours.'},
+{t:'Task 4 · Pricing cards',n:'One pricing card',
+w:'Build the Basic Plan card with a badge, price and button.',y:'Cards group related content; flex utilities place the badge on the far right.',
+k:[['card / card-body','A box with border and inner padding.'],['d-flex align-items-center','Puts children in a row, vertically centred.'],['ms-auto','Pushes the badge to the right (Bootstrap 5 name; Bootstrap 4 used ml-auto).'],['badge','Small label, e.g. "Popular".'],['display-5','Very large number text.'],['p-4 / p-3','Padding sizes.']],
+c:'<style>\n  .card{box-shadow:0 0 30px rgba(115,128,157,.1)}\n  .btn-grad{background:linear-gradient(to right,#188ef4,#316ce8);padding:1rem}\n  .bg-pop{background:#ff4d7e}\n</style>\n<div class="py-5 bg-light">\n  <div class="container">\n    <div class="col-md-6">\n      <div class="card border-0 mb-4">\n        <div class="card-body p-4">\n          <div class="d-flex align-items-center">\n            <h5 class="mb-0">Basic Plan</h5>\n            <div class="ms-auto"><span class="badge bg-pop p-2">Popular</span></div>\n          </div>\n          <div class="text-center my-3">\n            <sup>$</sup><span class="text-dark display-5">36</span>\n            <h6 class="fw-light">MONTHLY</h6>\n            <a class="btn btn-grad border-0 text-white mt-3" href="#">CHOOSE PLAN</a>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>',
+ch:'One card with a badge, price and button.'},
+{t:'Task 4 · Pricing cards',n:'Features list and second card',
+w:'Put a feature list beside the price and add the Advanced Plan.',y:'Inside each card a row splits price (5/12) and features (7/12). Two cards use col-md-6 each.',
+k:[['col-lg-5 / col-lg-7','5 + 7 = 12 columns.'],['align-self-center','Centres this column vertically.'],['list-unstyled','Removes bullets.'],['py-2','Vertical spacing for each item.']],
+c:'<style>\n  .card{box-shadow:0 0 30px rgba(115,128,157,.1)}\n  .btn-grad{background:linear-gradient(to right,#188ef4,#316ce8);padding:1rem}\n  .bg-pop{background:#ff4d7e}\n</style>\n<div class="py-5 bg-light">\n  <div class="container">\n    <div class="text-center mb-4"><h3>Pricing to make your Work Effective</h3><h6 class="fw-normal">We offer 100% satisfaction and Money back Guarantee</h6></div>\n    <div class="row">\n      <div class="col-md-6"><div class="card border-0 mb-4"><div class="card-body p-4">\n        <div class="d-flex align-items-center"><h5 class="mb-0">Basic Plan</h5><div class="ms-auto"><span class="badge bg-pop p-2">Popular</span></div></div>\n        <div class="row">\n          <div class="col-lg-5 text-center my-3"><sup>$</sup><span class="text-dark display-5">36</span><h6 class="fw-light">MONTHLY</h6><a class="btn btn-grad border-0 text-white mt-3" href="#">CHOOSE PLAN</a></div>\n          <div class="col-lg-7 align-self-center"><ul class="list-unstyled text-dark">\n            <li class="py-2"><span class="text-info">✓</span> 6 Days a Week</li>\n            <li class="py-2"><span class="text-info">✓</span> Dedicated Trainer</li>\n            <li class="py-2"><span class="text-info">✓</span> Diet Plan Included</li>\n            <li class="py-2"><span class="text-info">✓</span> Morning and Evening Batches</li>\n          </ul></div>\n        </div>\n      </div></div></div>\n      <div class="col-md-6"><div class="card border-0 mb-4"><div class="card-body p-4">\n        <h5 class="mb-0">Advanced Plan</h5>\n        <div class="row">\n          <div class="col-lg-5 text-center my-3"><sup>$</sup><span class="text-dark display-5">368</span><h6 class="fw-light">YEARLY</h6><a class="btn btn-grad border-0 text-white mt-3" href="#">CHOOSE PLAN</a></div>\n          <div class="col-lg-7 align-self-center"><ul class="list-unstyled text-dark">\n            <li class="py-2"><span class="text-info">✓</span> 6 Days a Week</li>\n            <li class="py-2"><span class="text-info">✓</span> Dedicated Trainer</li>\n            <li class="py-2"><span class="text-info">✓</span> Diet Plan Included</li>\n            <li class="py-2"><span class="text-info">✓</span> Morning and Evening Batches</li>\n          </ul></div>\n        </div>\n      </div></div></div>\n    </div>\n  </div>\n</div>',
+ch:'The finished two-plan pricing section. Challenge: add a third plan. (The PDF used an icon font; here a plain ✓ is used, and Bootstrap Icons would be bi bi-check2.)'}
+];
+var AR=[
+{o:'دي أول خطوة: بنجهز صفحة فاضية ونربطها بـ Bootstrap. لسه مفيش تصميم، بس لازم الأساس يتظبط الأول.',p:[['<!DOCTYPE html>','بنقول للمتصفح إن ده HTML5. من غيرها ممكن المتصفح يعرض الصفحة بشكل غلط.'],['<meta name=viewport>','عشان الصفحة تتظبط على الموبايل. من غيرها الموبايل بيصغر الصفحة كلها.'],['<link ... bootstrap.min.css>','بيحمل ملف تنسيقات Bootstrap. بنحطه في head عشان يتحمل قبل ما الصفحة تتعرض.'],['<h1>Hello, world</h1>','عنوان بسيط نتأكد بيه إن الصفحة شغالة.'],['<script ... bundle.min.js>','بيحمل جافاسكريبت Bootstrap (للـ Carousel والـ Modal). بنحطه قبل نهاية body عشان الصفحة تظهر الأول.']]},
+{o:'كتبنا إيه قبل كده؟ صفحة مربوطة بـ Bootstrap. دلوقتي هنجرب أول Classes فعلية.',p:[['container','بيوسّط المحتوى ويدي مسافة على الجناب، فالكلام ميلزقش في حافة الشاشة.'],['mt-3','margin-top. m = margin، t = top، و3 = حجم المسافة. بنفصل بيها الكلام عن أعلى الصفحة.'],['text-primary / success / danger','بتلوّن النص أزرق وأخضر وأحمر من غير ما نكتب CSS. بنستخدمها لإبراز رسائل زي النجاح والخطأ.']]},
+{o:'كتبنا إيه قبل كده؟ نص ملون جوه container. دلوقتي بنضيف تحكم في حالة الحروف.',p:[['text-uppercase','بتعرض النص كله حروف كبيرة، والنص الأصلي في HTML مش بيتغير.'],['text-lowercase','بتعرض النص كله حروف صغيرة. لاحظ إن الكلام المكتوب كبير لكن الشاشة بتعرضه صغير.'],['text-capitalize','بتخلي أول حرف في كل كلمة كبير. مفيدة للعناوين والأسماء.']]},
+{o:'بنبدأ Our Team من الهيكل: الأول القسم والعنوان، وبعدين الأعضاء. دايمًا من الخارج للداخل.',p:[['py-5 bg-light','الأول بنعمل القسم الرمادي بمسافة فوق وتحت (py) وخلفية فاتحة.'],['container','بيحدد عرض المحتوى جوه القسم.'],['row justify-content-center','صف بيوسّط الأعمدة اللي جواه. الصف دايمًا بيحتوي أعمدة.'],['col-md-7','العمود ياخد 7 من 12 على الشاشات المتوسطة وأكبر، عشان العنوان ميبقاش عريض أوي.'],['text-center / mb-3','توسيط النص ومسافة بين العنوان والوصف.']]},
+{o:'كتبنا إيه قبل كده؟ القسم والعنوان. دلوقتي بنضيف صف جديد فيه 3 أعضاء.',p:[['row (تاني)','صف جديد تحت العنوان، عشان الأعمدة يتحطوا جنب بعض.'],['col-lg-4','12 ÷ 3 = 4، يعني كل عضو ياخد ثلث الصف على الشاشات الكبيرة. على الصغيرة بيتحطوا تحت بعض.'],['img-fluid','بتخلي الصورة تصغر مع العمود ومتطلعش بره.'],['mt-4 / mb-0 / pt-2','بنظبط المسافات بين الصورة والاسم والنص.'],['h5 و h6 و p','h5 للاسم، h6 للوظيفة، p للوصف. بنرتب الأهمية بالعناوين.']]},
+{o:'كتبنا إيه قبل كده؟ التخطيط بالأعمدة بقى جاهز. دلوقتي نضيف CSS خاص عشان يطلع زي التصميم الأصلي.',p:[['.team3 { ... }','بنكتب Class خاص بالقسم ده بس، عشان التنسيق ميأثرش على باقي الموقع.'],['color: #3e4555','لون العناوين الغامق.'],['.subtitle','نص صغير رمادي (13px) للوظيفة والوصف.'],['الفرق','Bootstrap بيدينا Classes جاهزة للتخطيط والمسافات، والـ CSS الخاص بنعمله لما نحتاج لون أو حجم محدد مش موجود في Bootstrap.']]},
+{o:'بنبدأ الفورم: العنوان والحقول العريضة الأول، وبعدين الباقي في الخطوة الجاية.',p:[['container + col-lg-6','الفورم ياخد نص العرض على الشاشات الكبيرة.'],['form-control','بتخلي الـ input عريض وبحدود ومسافة داخلية، من غير CSS.'],['mb-3','مسافة بين الحقول.'],['placeholder','النص الباهت جوه الحقل. في الـ PDF مكتوب psaceholder بالغلط، والصح placeholder.']]},
+{o:'كتبنا إيه قبل كده؟ الاسم والإيميل. دلوقتي نكمل بالباسورد والأزرار.',p:[['col-lg-6 + col-lg-6','6 + 6 = 12، فحقلين الباسورد جنب بعض في صف واحد.'],['btn + grad','btn بيعمل شكل الزر، و grad Class خاص بيدي خلفية متدرجة وردي.'],['w-100','الزر بعرض كامل. ده بديل btn-block اللي كان في Bootstrap 4.'],['text-center / mt-4','بنوسّط قسم التسجيل بالحسابات الاجتماعية وبنبعده عن الفورم.'],['text-danger','لون اللينك Sign In.']]},
+{o:'بنبدأ بكارت واحد بس، عشان نفهمه كويس قبل ما نكرره.',p:[['card + card-body','card بيعمل الصندوق بالحدود، و card-body المساحة الداخلية. Class خاص بنضيفه للظل.'],['border-0','بنشيل الحدود ونكتفي بالظل.'],['d-flex align-items-center','بيحط العنوان والـ Badge في صف واحد وبيوسّطهم رأسيًا.'],['ms-auto','بيزق الـ Badge لآخر الصف. كان اسمه ml-auto في Bootstrap 4.'],['badge','علامة صغيرة زي Popular أو New.'],['sup','علامة الدولار فوق مستوى الرقم.'],['display-5','حجم خط كبير للسعر.']]},
+{o:'كتبنا إيه قبل كده؟ كارت واحد بالسعر. دلوقتي نضيف المميزات والكارت التاني.',p:[['col-lg-5 + col-lg-7','5 + 7 = 12. السعر في الجنب الصغير والمميزات في الكبير.'],['align-self-center','بتوسّط عمود المميزات رأسيًا قصاد السعر.'],['ul + li','قائمة بنقط. list-unstyled بتشيل النقط، و py-2 مسافة بين العناصر.'],['col-md-6 (مرتين)','كل كارت ياخد نص الصف. على الموبايل بيتحطوا تحت بعض.'],['الفرق بين الكارتين','السعر والمدة بس (36 شهري و 368 سنوي)، والمميزات نفسها.'],['Bootstrap 4 مقابل 5','ml-auto ← ms-auto، mr-2 ← me-2، pl-3 ← ps-3، font-weight-normal ← fw-normal، badge-danger ← bg-danger، btn-block ← w-100.']]}
+];
+function arCard(i){var a=AR[i];if(!a)return'';return'<div class="card ar"><h3>الشرح بالعربي: إحنا بنكتب إيه وليه؟</h3><div class="o">'+a.o+'</div><ol>'+a.p.map(function(x){return'<li><code>'+esc(x[0])+'</code><span class="why">'+x[1]+'</span></li>'}).join('')+'</ol></div>'}
+
+// ---- تعليقات عربي بتتضاف تلقائي فوق السطور المهمة ----
+var CM=[[/^<!DOCTYPE/,'بنقول للمتصفح إن ده HTML5'],[/^<html/,'العنصر الأساسي للصفحة، و lang بيحدد لغتها'],[/<meta charset/,'ترميز الحروف عشان العربي والإنجليزي يظهروا صح'],[/name="viewport"/,'عشان الصفحة تتظبط على الموبايل'],[/<link.*bootstrap/,'بنربط تنسيقات Bootstrap، من غيرها مفيش Class هيشتغل'],[/<script src/,'جافاسكريبت Bootstrap، بنحطه قبل نهاية body'],[/<h1>/,'عنوان بسيط نتأكد بيه إن الصفحة شغالة'],
+[/class="container mt-3"/,'container بيوسّط المحتوى، و mt-3 مسافة من فوق'],[/text-primary/,'ألوان النص: primary أزرق، success أخضر، danger أحمر'],[/text-uppercase/,'text-uppercase بتعرض الحروف كبيرة'],[/text-lowercase/,'text-lowercase بتعرض الحروف صغيرة'],[/text-capitalize/,'text-capitalize أول حرف من كل كلمة كبير'],
+[/class="py-5 team3 bg-light"/,'القسم الخارجي: py-5 مسافة فوق وتحت، bg-light خلفية فاتحة'],[/^<div class="container">/,'container بيحدد عرض المحتوى ويوسّطه'],[/row justify-content-center/,'صف بيوسّط الأعمدة اللي جواه'],[/col-md-7 text-center/,'عمود ياخد 7 من 12 وبيوسّط النص'],[/^<h3/,'العنوان الرئيسي للقسم'],[/<h6 class="subtitle/,'العنوان الفرعي (وصف قصير)'],
+[/^<div class="row">/,'صف جديد: الأعمدة اللي جواه بتتحط جنب بعض'],[/col-lg-4/,'عمود 4 من 12، يعني 3 أعضاء جنب بعض على الشاشة الكبيرة'],[/^<img/,'الصورة، و img-fluid بتصغّرها مع العمود'],[/<h5 class="mt-4/,'اسم العضو'],[/^<p>/,'وصف قصير'],
+[/^<section/,'القسم الخارجي للفورم'],[/^<form/,'الفورم بيجمع الحقول مع بعض'],[/type="text"/,'حقل الاسم: form-control بيخليه عريض وبحدود'],[/type="email"/,'حقل الإيميل'],[/col-lg-6 mb-3/,'عمودين 6+6=12: حقلين جنب بعض في صف واحد'],[/<button/,'زر التسجيل: btn شكل الزر، text-white نص أبيض'],[/Signup with/,'قسم الحسابات الاجتماعية'],[/w-100/,'w-100 يعني الزر بعرض العمود كله'],[/Already have/,'رابط لمن عنده حساب'],
+[/class="card /,'الكارت: card هو الصندوق، و card-body المساحة الداخلية'],[/d-flex align-items-center/,'Flexbox: العنوان والـ Badge في صف واحد ومتوسطين رأسيًا'],[/ms-auto/,'ms-auto بتزق الـ Badge لآخر الصف'],[/<sup>/,'sup بيرفع علامة الدولار فوق الرقم'],[/<ul/,'قائمة المميزات'],[/Advanced Plan/,'الكارت التاني: الخطة السنوية']];
+var CS=[[/^\.team3\{|^\.team3 \{/,'الخط واللون الأساسي للقسم'],[/^\.team3 h3/,'لون العناوين'],[/^\.team3 h5/,'حجم عنوان الاسم'],[/^\.team3 \.subtitle/,'نص صغير رمادي للوظيفة والوصف'],[/^\.team3\.bg-light/,'لون خلفية القسم'],[/^\.grad/,'خلفية متدرجة للزر'],[/^\.fb/,'ألوان أزرار فيسبوك وتويتر'],[/^\.text-danger/,'لون اللينك الوردي'],[/^\.card\{/,'ظل خفيف حوالين الكارت'],[/^\.btn-grad/,'زر بخلفية متدرجة'],[/^\.bg-pop/,'لون الـ Badge']];
+function addC(code){var u={},s=0;return code.split('\n').map(function(l){var t=l.trim(),d=l.match(/^\s*/)[0];
+ if(/^<style>/.test(t)){s=1;return d+'<!-- هنا CSS خاص بينا، بنكتبه لما Bootstrap مش كفاية -->\n'+l}
+ if(/^<\/style>/.test(t)){s=0;return l}
+ var L=s?CS:CM;for(var k=0;k<L.length;k++)if(!u[s+'_'+k]&&L[k][0].test(t)){u[s+'_'+k]=1;return d+(s?'/* '+L[k][1]+' */':'<!-- '+L[k][1]+' -->')+'\n'+l}
+ return l}).join('\n')}
+var CC=S.map(function(x){return addC(x.c)});
+// ---- تلوين على طريقة VS Code Dark+ ----
+function X(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function sp(c,s){return'<span style="color:'+c+'">'+X(s)+'</span>'}
+function hCss(l,st){var o='',re=/\/\*[\s\S]*?\*\/|[{}:;]|[^{}:;]+/g,m,pr=0;
+ while(m=re.exec(l)){var t=m[0];
+  if(t.slice(0,2)=='/*')o+=sp('#6a9955',t);
+  else if(t=='{'){st.d=1;o+=sp('#d4d4d4',t)}
+  else if(t=='}'){st.d=0;o+=sp('#d4d4d4',t)}
+  else if(t==';'){pr=0;o+=sp('#d4d4d4',t)}
+  else if(t==':'&&st.d){pr=1;o+=sp('#d4d4d4',t)}
+  else if(!st.d)o+=sp('#d7ba7d',t);
+  else if(!pr)o+=sp('#9cdcfe',t);
+  else o+=t.split(/(#[0-9a-fA-F]{3,6}|[\d.]+(?:px|rem|%)?)/).map(function(p,j){return j%2?sp('#b5cea8',p):sp('#ce9178',p)}).join('')}
+ return o}
+function hHtml(l){var o='',re=/<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<\/?[\w-]+(?:\s[^<>]*?)?\/?>|[^<]+|</gi,m;
+ while(m=re.exec(l)){var t=m[0];
+  if(t.indexOf('<!--')==0)o+=sp('#6a9955',t);
+  else if(/^<!DOCTYPE/i.test(t))o+=sp('#569cd6',t);
+  else if(/^<\/?[\w-]/.test(t)){var q=/^(<\/?)([\w-]+)([\s\S]*?)(\/?>)$/.exec(t);
+   o+=sp('#808080',q[1])+sp('#569cd6',q[2])+q[3].replace(/([^\s=]+)(=)?("[^"]*")?|(\s+)/g,function(a,n,e,v,w){return w?w:sp('#9cdcfe',n)+(e?sp('#d4d4d4','='):'')+(v?sp('#ce9178',v):'')})+sp('#808080',q[4])}
+  else o+=sp('#d4d4d4',t)}
+ return o}
+function sync(){var e=document.getElementById('hi');if(e)e.style.transform='translate('+(-ed.scrollLeft)+'px,'+(-ed.scrollTop)+'px)'}
+function draw(){var L=ed.value.split('\n'),pv={},st={d:0},inS=0,nw=0;
+ if(cur>0)CC[cur-1].split('\n').forEach(function(x){x=x.trim();pv[x]=(pv[x]||0)+1});
+ var h=L.map(function(l,i){var t=l.trim(),n=0,g;
+  if(cur>0&&t){if(pv[t]>0)pv[t]--;else{n=1;nw++}}
+  if(/^<style>/.test(t)){inS=1;g=hHtml(l)}else if(/^<\/style>/.test(t)){inS=0;g=hHtml(l)}else g=inS?hCss(l,st):hHtml(l);
+  return'<div class="ln'+(n?' nw':(cur>0&&t?' od':''))+'"><b>'+(i+1)+'</b>'+(g||' ')+'</div>'}).join('');
+ document.getElementById('hl').innerHTML='<div id="hi">'+h+'</div>';
+ document.getElementById('lg').innerHTML=cur==0?'ده أول كود في الدرس، فكله جديد.':'<span class="g">■ الأخضر = سطور جديدة اتضافت في الخطوة دي ('+nw+' سطر)</span> &nbsp;·&nbsp; <span class="o">■ الباهت = كود قديم كتبناه في الخطوة اللي فاتت</span>';
+ sync()}
+
+var cur=0,done={},ed,fr;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function side(){var h='',l='';S.forEach(function(s,i){if(s.t!=l){h+='<h4>'+s.t+'</h4>';l=s.t}h+='<button class="'+(i==cur?'on ':'')+(done[i]?'done':'')+'" onclick="go('+i+')">'+(i+1)+'. '+esc(s.n)+'</button>'});document.getElementById('side').innerHTML=h;
+var d=Object.keys(done).length;document.getElementById('pb').style.width=(d/S.length*100)+'%';document.getElementById('pt').textContent='Step '+(cur+1)+' of '+S.length+' · '+d+' completed'}
+function run(){draw();var c=ed.value.replace(/<script[\s\S]*?<\/script>/g,'').replace(/src="images\/[^"]+"/g,'src="'+PH+'"');var st='<style>'+C+'</style>';
+fr.srcdoc=c.indexOf('</head>')>-1?c.replace('</head>',st+'</head>'):st+c}
+function go(i){cur=i;done[i]=1;var s=S[i];
+var k='<dl>'+s.k.map(function(x){return'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl>';
+document.getElementById('main').innerHTML='<div class="card"><span class="tag">'+s.t+'</span><h2 style="margin:6px 0">'+esc(s.n)+'</h2></div>'
++'<div class="card"><h3>What are we going to do?</h3><p>'+s.w+'</p></div><div class="card"><h3>Why are we doing this?</h3><p>'+s.y+'</p></div>'
++'<div class="card"><h3>Bootstrap explanation</h3>'+k+'</div>'
++'<div class="card"><h3>Code (editable – the preview updates as you type)</h3><div id="lg"></div><div class="edw"><div id="hl"></div><textarea id="ed" spellcheck="false" wrap="off"></textarea></div><div class="nav" style="margin-top:8px"><button class="btn s" onclick="cp()">Copy code</button><button class="btn s" onclick="ed.value=CC[cur];run()">Reset</button></div></div>'
++'<div class="card"><h3>Live result</h3><iframe id="fr" title="Live preview"></iframe></div>'
++'<div class="card"><h3>What changed?</h3><p>'+s.ch+'</p></div>'+arCard(i)
++'<div class="nav"><button class="btn s" '+(i?'':'disabled')+' onclick="go('+(i-1)+')">← Back</button><button class="btn" '+(i<S.length-1?'':'disabled')+' onclick="go('+(i+1)+')">Next step →</button></div>';
+ed=document.getElementById('ed');fr=document.getElementById('fr');ed.value=CC[i];ed.oninput=run;ed.onscroll=sync;run();side();scrollTo(0,0)}
+function cp(){try{navigator.clipboard.writeText(ed.value)}catch(e){ed.select();document.execCommand('copy')}}
+go(0);
+</script>
+</body>
+</html>
